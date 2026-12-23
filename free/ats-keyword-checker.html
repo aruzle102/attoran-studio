@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free ATS Keyword Checker — Attoran Studio</title>
+<meta name="description" content="Paste your CV and a job description. See which job keywords your CV is missing. Free, private, runs in your browser.">
+<link rel="canonical" href="https://aruzle102.github.io/attoran-studio/free/ats-keyword-checker.html">
+<style>body{margin:0;background:#0B1D33;color:#F7F0DD;font-family:system-ui,sans-serif;line-height:1.55}main{max-width:860px;margin:auto;padding:40px 20px}textarea{width:100%;min-height:160px;background:#081426;color:#F7F0DD;border:1px solid #E8A33D55;border-radius:8px;padding:12px}button{background:#E8A33D;color:#0B1D33;border:0;padding:12px 22px;border-radius:8px;font-weight:700;cursor:pointer}.amber{color:#E8A33D}a{color:#E8A33D}</style>
+</head><body><main>
+<h1>Free ATS Keyword Checker</h1>
+<p>Job seekers: paste your CV and the job description. Nothing is uploaded — the check runs in your browser.</p>
+<label>Your CV<textarea id="cv"></textarea></label>
+<label>Job description<textarea id="job"></textarea></label>
+<p><button onclick="check()">Check my CV</button></p>
+<div id="out"></div>
+<p>Want it rewritten to match? <strong>ATS CV Writing $10</strong>, English/French/Arabic, sample first, no job promises.
+<a href="https://payhip.com/AttoucheStudio">Preview in the shop</a> or DM “CV” to @attoranstudio.</p>
+<p><a href="../">Attoran Studio</a> · <a href="ats-cv-checklist.html">Free ATS CV checklist</a></p>
+<script>
+const stop=new Set("the and for with you your are will our this that from have has who can all any per job work team years experience required requirements including ability strong skills skill using use used day days".split(" "));
+function words(t){return [...new Set(t.toLowerCase().replace(/[^a-z0-9+# ]/g," ").split(/\s+/).filter(w=>w.length>2&&!stop.has(w)))]}
+function check(){const cv=document.getElementById('cv').value.toLowerCase();const kw=words(document.getElementById('job').value);
+if(!cv||!kw.length){document.getElementById('out').innerHTML='<p>Paste both texts first.</p>';return}
+const hit=kw.filter(w=>cv.includes(w)),miss=kw.filter(w=>!cv.includes(w));
+const pct=Math.round(hit.length/kw.length*100);
+document.getElementById('out').innerHTML='<h2 class="amber">Keyword match: '+pct+'%</h2><p>'+hit.length+' of '+kw.length+' job keywords found in your CV.</p><p><strong>Missing:</strong> '+(miss.slice(0,40).join(', ')||'none')+'</p><p>Add only keywords that are true for you — never invent experience.</p>'}
+</script></main></body></html>
